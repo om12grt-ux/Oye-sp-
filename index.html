@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP Bhai, Meri Taraf Se Ek Bada Wala Sorry! 🥺</title>
+    <!-- Preconnect for faster Google Fonts loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #5f7eff; /* Friendly blue */
+            --secondary-color: #7bb4fe; /* Lighter blue */
+            --heart-color: #e0444c; /* Red for emphasis */
+            --text-color: #fff;
+            --accent-color: #ffd700; /* Gold */
+            --apology-color: #ff4500; /* Orange-red for strong sorry */
+            --confetti-color-1: #ff4500; /* Orange-red */
+            --confetti-color-2: #ffd700; /* Gold */
+            --confetti-color-3: #5f7eff; /* Blue */
+            --confetti-color-4: #e0444c; /* Heart Red */
+            --confetti-color-5: #add8e6; /* Light Blue */
+            --confetti-color-6: #ffa07a; /* Light Orange */
+            --confetti-color-7: #ff6f61; /* Coral */
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), #00aaff);
+            background-size: 300% 300%;
+            animation: gradientAnimation 18s ease infinite; /* Slightly slower for smoother feel */
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            position: relative; /* Needed for absolutely positioned children to position relative to body */
+            padding: 20px; /* Add some padding to body for overall spacing on small screens */
+            box-sizing: border-box; /* Include padding in element's total width and height */
+            overflow-x: hidden; /* Prevent horizontal scroll due to animations */
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 50px 70px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 2s ease-out forwards;
+            position: relative;
+            z-index: 10;
+            max-width: 90vw;
+            width: fit-content; /* Allow container to fit content, up to max-width */
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Smoother bounce transition */
+            transform-style: preserve-3d; /* For 3D transforms */
+            will-change: transform, box-shadow; /* Performance hint for browser */
+        }
+
+        .container:hover {
+            transform: translateY(-8px) rotateX(5deg) scale(1.01); /* Subtle 3D lift on hover */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heading {
+            font-family: 'Pacifico', cursive;
+            font-size: 5em;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.5); /* Stronger text shadow */
+            display: inline-block;
+            word-break: break-word; /* For very long headings on small screens */
+        }
+
+        .heading span {
+            opacity: 0;
+            transform: translateY(-25px) scale(0.7); /* More dramatic start */
+            display: inline-block;
+            animation: letterPop 0.9s forwards; /* Slightly longer animation */
+            animation-delay: var(--delay);
+            transition: color 0.3s ease, transform 0.3s ease;
+            will-change: transform, opacity; /* Performance hint */
+        }
+
+        .heading span:hover {
+            color: var(--accent-color);
+            transform: translateY(-30px) scale(1.15) rotate(-5deg); /* More pronounced hover */
+        }
+
+        @keyframes letterPop {
+            0% { opacity: 0; transform: translateY(-25px) scale(0.7); }
+            60% { opacity: 1; transform: translateY(8px) scale(1.1); } /* Overshoot for bounce */
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .message {
+            font-size: 1.6em;
+            margin: 15px 0;
+            opacity: 0;
+            animation: slideIn 1.2s forwards cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Springy slide-in */
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3); /* Stronger text shadow */
+            will-change: transform, opacity; /* Performance hint */
+        }
+
+        .message:nth-of-type(1) { animation-delay: 2.5s; }
+        .message:nth-of-type(2) { animation-delay: 3s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-80px) scale(0.9); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        .heart-container {
+            margin-top: 40px;
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.4)); /* Initial glow */
+            will-change: transform, filter; /* Performance hint */
+        }
+
+        .heart-container:hover {
+            transform: scale(1.08); /* More pronounced hover */
+            filter: drop-shadow(0 0 15px rgba(255, 50, 50, 0.7)); /* Intense glow on hover */
+        }
+
+        .heart {
+            width: 100px;
+            height: 100px;
+            background-color: var(--heart-color);
+            position: relative;
+            transform: rotate(-45deg) scale(0);
+            animation: heartGrow 1s ease-out 4s forwards, pulseHeart 1.5s infinite alternate 5s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Deeper shadow */
+            border-radius: 5px;
+            will-change: transform, opacity, box-shadow; /* Performance hint */
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 100px;
+            height: 100px;
+            background-color: var(--heart-color);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inherit;
+        }
+
+        .heart::before {
+            top: -50px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 50px;
+            top: 0;
+        }
+
+        @keyframes heartGrow {
+            0% { transform: rotate(-45deg) scale(0); opacity: 0; }
+            100% { transform: rotate(-45deg) scale(1); opacity: 1; }
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(1) rotate(-45deg); filter: brightness(1); }
+            50% { transform: scale(1.12) rotate(-45deg); filter: brightness(1.2); } /* More pronounced pulse */
+            100% { transform: scale(1) rotate(-45deg); filter: brightness(1); }
+        }
+
+        /* Particle effect */
+        .particle {
+            position: absolute; /* Positioned relative to body */
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatParticle var(--duration) infinite ease-in-out var(--delay);
+            z-index: 1;
+            box-shadow: 0 0 7px rgba(255, 255, 255, 0.4);
+            will-change: transform, opacity; /* Performance hint */
+            left: 0; /* Base position for transform */
+            top: 0; /* Base position for transform */
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translate(var(--initial-x), var(--initial-y)) scale(0) rotate(var(--initial-rotate, 0deg)); opacity: 0; } /* Use initial-x,y for start */
+            20% { opacity: var(--initial-opacity, 1); transform: translate(var(--initial-x), var(--initial-y)) scale(1) rotate(var(--initial-rotate, 0deg)); }
+            80% { opacity: var(--mid-opacity, 0.8); }
+            100% { transform: translate(calc(var(--initial-x) + var(--x-end)), calc(var(--initial-y) + var(--y-end))) scale(var(--scale-end)) rotate(var(--rotate-end, 0deg)); opacity: 0; } /* Animate relative to initial */
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: absolute; /* Positioned relative to body */
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            animation: confettiFall var(--duration) forwards;
+            pointer-events: none;
+            z-index: 20;
+            background-color: var(--confetti-color);
+            will-change: transform, opacity; /* Performance hint */
+            left: 0; /* Reset left/top to 0 to only rely on transform */
+            top: 0; /* Reset left/top to 0 to only rely on transform */
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translate(var(--start-x), var(--start-y)) rotate(var(--initial-rotate, 0deg)) scale(var(--initial-scale, 1)); opacity: var(--initial-opacity, 1); }
+            100% { transform: translate(var(--end-x), var(--end-y)) rotate(var(--final-rotate)) scale(var(--final-scale, 0.5)); opacity: 0; }
+        }
+
+        /* The special message button */
+        .reveal-button {
+            background-color: var(--apology-color);
+            color: var(--text-color);
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border-radius: 35px;
+            cursor: pointer;
+            margin-top: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInButton 1s forwards;
+            animation-delay: 6s;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            outline: none;
+            will-change: transform, opacity, background-color, box-shadow; /* Performance hint */
+        }
+
+        @keyframes fadeInButton {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal-button:hover {
+            background-color: #ff6347;
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .reveal-button:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Style for when message is revealed */
+        .reveal-button.revealed {
+            background-color: #fdd835;
+            color: #333;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        .extra-message {
+            font-size: 2.2em;
+            margin-top: 30px;
+            color: var(--accent-color);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            font-weight: bold;
+            display: block;
+            line-height: 1.4;
+            will-change: transform, opacity; /* Performance hint */
+        }
+
+        .extra-message.visible {
+            opacity: 1;
+            transform: scale(1);
+            animation: popInMessage 1s forwards;
+        }
+
+        @keyframes popInMessage {
+            0% { opacity: 0; transform: scale(0.7) translateY(30px); }
+            70% { opacity: 1; transform: scale(1.15) translateY(-15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Shake effect for container or message */
+        @keyframes shakeContainer {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 40px;
+            }
+            .heading {
+                font-size: 3.5em;
+            }
+            .message {
+                font-size: 1.2em;
+            }
+            .heart {
+                width: 70px;
+                height: 70px;
+            }
+            .heart::before, .heart::after {
+                width: 70px;
+                height: 70px;
+            }
+            .heart::before { top: -35px; }
+            .heart::after { left: 35px; }
+            .reveal-button {
+                padding: 14px 28px;
+                font-size: 1.2em;
+                margin-top: 30px;
+            }
+            .extra-message {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px 25px;
+            }
+            .heading {
+                font-size: 2.8em;
+            }
+            .message {
+                font-size: 1.1em;
+            }
+            .heart {
+                width: 60px;
+                height: 60px;
+            }
+            .heart::before, .heart::after {
+                width: 60px;
+                height: 60px;
+            }
+            .heart::before { top: -30px; }
+            .heart::after { left: 30px; }
+            .reveal-button {
+                padding: 12px 22px;
+                font-size: 1em;
+                margin-top: 25px;
+            }
+            .extra-message {
+                font-size: 1.4em;
+            }
+        }
+
+        /* Floating funny emojis - now more apologies related */
+        .floating-element {
+            position: absolute; /* Positioned relative to body */
+            font-size: 2.8em;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatElement var(--duration) infinite ease-in-out var(--delay);
+            z-index: 1;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+            will-change: transform, opacity;
+            left: 0; /* Base position for transform */
+            top: 0; /* Base position for transform */
+        }
+        .floating-element.particle {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            font-size: initial;
+        }
+
+
+        @keyframes floatElement {
+            0% { transform: translate(var(--initial-x), var(--initial-y)) scale(0) rotate(var(--initial-rotate, 0deg)); opacity: 0; }
+            20% { opacity: 1; transform: translate(var(--initial-x), var(--initial-y)) scale(1) rotate(var(--initial-rotate, 0deg)); }
+            80% { opacity: 0.8; }
+            100% { transform: translate(calc(var(--initial-x) + var(--x-end)), calc(var(--initial-y) + var(--y-end))) scale(var(--scale-end)) rotate(var(--rotate-end, 0deg)); opacity: 0; }
+        }
+
+        /* Accessibility: Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none !important;
+                background-size: auto !important;
+            }
+            .container, .heading span, .message, .heart, .reveal-button, .extra-message {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important; /* Reset any active transforms */
+            }
+            .floating-element, .confetti {
+                display: none !important; /* Hide these completely for reduced motion */
+            }
+            .container {
+                opacity: 1; /* Ensure content is visible */
+                transform: translateY(0);
+            }
+            .heading span {
+                opacity: 1;
+            }
+            .message {
+                opacity: 1;
+            }
+            .heart {
+                transform: rotate(-45deg) scale(1); /* Ensure heart is visible */
+                opacity: 1;
+                filter: none; /* Remove glow */
+            }
+            .reveal-button {
+                opacity: 1;
+                transform: translateY(0);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Restore original shadow */
+            }
+            .extra-message.visible {
+                opacity: 1;
+                transform: scale(1);
+            }
+            /* Disable hover effects */
+            .heart-container:hover {
+                transform: none;
+                filter: none;
+            }
+            .reveal-button:hover {
+                transform: none;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1 class="heading" id="heading">SP Bhai! Meri Baat Sunn! 💔</h1>
+        <p class="message">Yaad hai na kya hua tha... woh gaali wala scene? 🤦‍♂️</p>
+        <p class="message">Mujhe bhi gussa aa gaya tha, aur maine **galati** kar di! 😔</p>
+
+        <div class="heart-container" id="heartContainer">
+            <div class="heart"></div>
+        </div>
+
+        <button class="reveal-button" id="revealButton">Bhai, Dil Se Sorry Keh Raha Hoon... 🥺</button>
+        <p class="extra-message" id="extraMessage">
+            "SP, Yaar! 😭 Mujhe pata hai tune jo gaali suni thi, woh kitni galat thi. Us time tune mujhe bola aur main bhi gusse mein bina soche samjhe tujhe block kar diya. 😠
+            Meri **BAHUT BADI GALATI** thi, maanta hoon. Jab pata chala woh kisi aur ne kiya tha, aur tune khud aakar sorry bola, toh mujhe aur bura laga ki maine bina soche tujhe block kiya. 💔
+           **Khatarnak Level Ka DIL SE SORRY!** 💥 Apni dosti toh pakki hai na? Chal, ab sab bhool ja aur ek hi baar mein maaf kar de! Please yaar! 🙏🤝 **Party tere taraf se!** 🥳"
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const heading = document.getElementById('heading');
+            const headingText = heading.textContent;
+            heading.textContent = ''; // Clear original text
+
+            // Split heading into individual letters and animate
+            headingText.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.setProperty('--delay', `${0.08 * index + 0.5}s`); // Staggered delay
+                heading.appendChild(span);
+            });
+
+            // Emojis for floating around (more apology/friendship themed)
+            const floatingEmojis = ['🥺', '🤝', '💔', '🙏', '😭', '✨', '🔥', '🥳', '💥', '😔'];
+
+            // Function to check for reduced motion preference
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Create background particles and funny emojis
+            function createFloatingElement(type = 'particle') {
+                if (prefersReducedMotion) return; // Skip animations if reduced motion is preferred
+
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+
+                if (type === 'particle') {
+                    element.classList.add('particle');
+                    const size = Math.random() * 8 + 4; // Slightly smaller particles for less impact
+                    element.style.width = `${size}px`;
+                    element.style.height = `${size}px`;
+                    element.style.background = `rgba(255, 255, 255, ${Math.random() * 0.3 + 0.2})`; // Less opaque
+                    element.style.borderRadius = '50%';
+                } else { // type is 'emoji'
+                    element.textContent = floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
+                }
+
+                document.body.appendChild(element);
+
+                // Set initial position using transform for performance
+                const initialX = Math.random() * window.innerWidth;
+                const initialY = Math.random() * window.innerHeight;
+                element.style.setProperty('--initial-x', `${initialX}px`);
+                element.style.setProperty('--initial-y', `${initialY}px`);
+
+
+                element.style.setProperty('--duration', `${Math.random() * 10 + 8}s`); // Slightly shorter duration
+                element.style.setProperty('--delay', `${Math.random() * 5}s`); // Shorter delay
+                element.style.setProperty('--y-end', `${Math.random() * 200 - 100}px`); // Less movement range
+                element.style.setProperty('--x-end', `${Math.random() * 200 - 100}px`); // Less movement range
+                element.style.setProperty('--scale-end', `${Math.random() * 0.5 + 0.5}`);
+                element.style.setProperty('--initial-rotate', `${Math.random() * 360}deg`);
+                element.style.setProperty('--rotate-end', `${Math.random() * 540 - 270}deg`); // Less extreme rotation
+                element.style.setProperty('--initial-opacity', `${Math.random() * 0.4 + 0.4}`); // Varied initial opacity
+            }
+
+            // Generate fewer particles and emojis for better performance
+            for (let i = 0; i < 40; i++) { // Reduced from 60
+                createFloatingElement('particle');
+            }
+            for (let i = 0; i < 20; i++) { // Reduced from 35
+                createFloatingElement('emoji');
+            }
+
+
+            const heartContainer = document.getElementById('heartContainer');
+            heartContainer.addEventListener('click', () => {
+                if (prefersReducedMotion) {
+                    // Simple feedback for reduced motion
+                    heartContainer.style.transform = 'scale(1.1) rotate(-45deg)';
+                    setTimeout(() => heartContainer.style.transform = 'scale(1) rotate(-45deg)', 150);
+                } else {
+                    createConfettiBurst(heartContainer);
+                    heartContainer.style.animation = 'heartClickPop 0.3s ease-out';
+                    setTimeout(() => {
+                        heartContainer.style.animation = '';
+                    }, 300);
+                }
+            });
+
+            // Small pop animation for heart click
+            const styleSheet = document.createElement("style");
+            styleSheet.type = "text/css";
+            styleSheet.innerText += `
+                @keyframes heartClickPop {
+                    0% { transform: scale(1) rotate(-45deg); filter: brightness(1); }
+                    50% { transform: scale(1.25) rotate(-45deg); filter: brightness(1.3); } /* Slightly less aggressive pop */
+                    100% { transform: scale(1) rotate(-45deg); filter: brightness(1); }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+
+            function createConfettiBurst(element) {
+                if (prefersReducedMotion) return; // Skip animations if reduced motion is preferred
+
+                const rect = element.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const colors = [
+                    'var(--confetti-color-1)', 'var(--confetti-color-2)', 'var(--confetti-color-3)',
+                    'var(--confetti-color-4)', 'var(--confetti-color-5)', 'var(--confetti-color-6)',
+                    'var(--confetti-color-7)'
+                ];
+
+                for (let i = 0; i < 60; i++) { // Reduced from 100 confetti pieces
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    document.body.appendChild(confetti);
+
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 300 + 200; // Slightly reduced velocity
+                    const endX = Math.cos(angle) * velocity;
+                    const endY = Math.sin(angle) * velocity;
+
+                    // Use transform for positioning
+                    confetti.style.setProperty('--start-x', `${centerX}px`);
+                    confetti.style.setProperty('--start-y', `${centerY}px`);
+                    confetti.style.setProperty('--end-x', `${centerX + endX}px`);
+                    confetti.style.setProperty('--end-y', `${centerY + endY + 300}px`); // Fall less further down
+
+                    const size = Math.random() * 10 + 6; // Slightly smaller confetti pieces
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+
+                    confetti.style.animationDelay = `${Math.random() * 0.2}s`; // Shorter delay
+                    confetti.style.animationDuration = `${Math.random() * 1.5 + 2}s`; // Shorter duration
+
+                    const shape = Math.random();
+                    if (shape < 0.33) { confetti.style.borderRadius = '50%'; }
+                    else if (shape < 0.66) { confetti.style.borderRadius = '0'; }
+                    else {
+                        confetti.style.clipPath = 'polygon(50% 0%, 0% 100%, 100% 100%)';
+                        confetti.style.width = `${size * 1.1}px`; // Slightly less wider triangles
+                        confetti.style.height = `${size * 1.1}px`;
+                    }
+
+                    confetti.style.setProperty('--initial-rotate', `${Math.random() * 360}deg`);
+                    confetti.style.setProperty('--final-rotate', `${Math.random() * 720 + 360}deg`); // Less aggressive rotation
+                    confetti.style.setProperty('--initial-opacity', `${Math.random() * 0.6 + 0.4}`); // Varied initial opacity
+
+                    confetti.addEventListener('animationend', () => {
+                        confetti.remove();
+                    });
+                }
+            }
+
+            const revealButton = document.getElementById('revealButton');
+            const extraMessage = document.getElementById('extraMessage');
+            const mainContainer = document.getElementById('mainContainer');
+            let messageRevealed = false;
+
+            revealButton.addEventListener('click', () => {
+                if (!messageRevealed) {
+                    extraMessage.classList.add('visible');
+                    revealButton.textContent = 'Ab Maaf Bhi Kar De, Yaar! 🙏';
+                    revealButton.classList.add('revealed');
+                    if (!prefersReducedMotion) {
+                        createConfettiBurst(revealButton);
+                        mainContainer.style.animation = 'shakeContainer 0.5s ease-in-out forwards';
+                        setTimeout(() => {
+                            mainContainer.style.animation = '';
+                        }, 500);
+                    }
+                    messageRevealed = true;
+                } else {
+                    if (!prefersReducedMotion) {
+                        revealButton.style.transform = 'translateY(-2px) scale(0.97)';
+                        setTimeout(() => revealButton.style.transform = 'translateY(-8px) scale(1.05)', 100);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
